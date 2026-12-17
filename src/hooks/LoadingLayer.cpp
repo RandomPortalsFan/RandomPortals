@@ -13,7 +13,7 @@ class $modify(LoadingLayer) {
         auto zipFilePath = resourcesDir / "RandomPortals.zip";
         auto unzipDir = resourcesDir / "RandomPortals";
 
-        if (!asp::fs::exists(unzipDir)) {
+        if (!unzipDir.exists()) {
             auto unzipRes = utils::file::Unzip::intoDir(zipFilePath, unzipDir);
             if (unzipRes.isErr()) {
                 log::error("Failed to extract random portal textures: {}", unzipRes.unwrapErr());
